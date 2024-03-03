@@ -11,8 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# limitations under the License.
-"""Wrapper for Pistonball."""
+
+"""Wraper for Pistonball."""
 from typing import Dict, List
 
 import cv2
@@ -77,9 +77,7 @@ class Pistonball(PettingZooBase):
 
         return self._state_history
 
-    def _convert_observations(
-        self, observations: List, done: bool
-    ):
+    def _convert_observations(self, observations: List, done: bool):
         """Convert SMAC observation so it's dm_env compatible.
 
         Args:
@@ -91,7 +89,6 @@ class Pistonball(PettingZooBase):
         """
         olt_observations = {}
         for i, agent in enumerate(self._agents):
-
             agent_obs = np.expand_dims(observations[agent][50:, :], axis=-1)
             legal_actions = np.ones(
                 self.num_actions, "float32"
@@ -116,10 +113,8 @@ class Pistonball(PettingZooBase):
         return state_spec
 
     def action_spec(self) -> Dict[str, specs.BoundedArray]:
-
         action_spec = {}
         for agent in self._agents:
-
             spec = specs.BoundedArray(
                 shape=(1,), dtype="float32", minimum=-1.0, maximum=1.0, name="act"
             )
@@ -136,7 +131,6 @@ class Pistonball(PettingZooBase):
         """
         observation_specs = {}
         for agent in self._agents:
-
             obs = np.zeros((30, 22, 1), "float32")
 
             observation_specs[agent] = OLT(
